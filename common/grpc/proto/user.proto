@@ -1,0 +1,18 @@
+syntax = "proto3";
+package user;
+
+option go_package = "infrastructure/grpc/genproto/user;userpb";
+
+service UserService {
+  rpc GetUserByID(GetUserByIDRequest) returns (GetUserByIDResponse);
+}
+
+message GetUserByIDRequest {
+  int64 id = 1;
+}
+
+message GetUserByIDResponse {
+  int64 id = 1;
+  string email = 2;
+  string role = 3;
+}

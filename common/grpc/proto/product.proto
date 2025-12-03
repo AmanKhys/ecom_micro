@@ -1,0 +1,19 @@
+syntax = "proto3";
+package product;
+
+option go_package = "infrastructure/grpc/genproto/product;prodpb";
+
+service ProductService {
+  rpc GetProductByID(GetProductByIDRequest) returns (GetProductByIDResponse);
+}
+
+message GetProductByIDRequest {
+  int64 id = 1;
+}
+
+message GetProductByIDResponse {
+  int64 id = 1;
+  string name = 2;
+  float price = 3;
+  int64 stock = 4;
+}
